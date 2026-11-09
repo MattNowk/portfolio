@@ -19,9 +19,9 @@ export const APPROACH = [
   },
   {
     title: 'Utiliser l’IA avec méthode',
-    text: 'J’ai réalisé un chatbot avec un modèle de langage qui tourne en local, pour que les données restent sur la machine. Au quotidien, l’IA m’aide à avancer plus vite, et je relis et teste ce qu’elle produit.',
+    text: 'J’utilise des outils d’IA générative au quotidien pour gagner du temps, de façon responsable : je ne leur transmets ni données sensibles ni l’intégralité du code d’un projet, et je relis et teste tout ce qu’ils produisent.',
     Icon: Bot,
-    examples: [{ label: 'le chatbot IA local', href: '#chatbot-ia' }],
+    examples: [{ label: 'un chatbot réalisé en projet d’entraînement', href: '#chatbot-ia' }],
   },
   {
     title: 'Concevoir avant de développer',

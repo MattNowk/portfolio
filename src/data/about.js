@@ -22,7 +22,7 @@ export const HARD_SKILLS = [
   { category: 'Mobile', items: ['Dart', 'Flutter', 'React Native'] },
   { category: 'DevOps', items: ['Docker', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Linux', 'Git'] },
   { category: 'Qualité et accessibilité', items: ['RGAA / WCAG', 'Audit axe-core', 'Tests unitaires', 'RGPD'] },
-  { category: 'Intelligence artificielle', items: ['Modèles de langage en local', 'Chatbot', 'Outils d’IA générative'] },
+  { category: 'Intelligence artificielle', items: ['Outils d’IA générative', 'Usage responsable', 'Chatbot (projet d’entraînement)'] },
   { category: 'Connaissances métier', items: ['Processus de recrutement'] },
   { category: 'Autres', items: ['API REST', 'Vite', 'Figma', 'WinDev', 'WebDev'] },
 ]

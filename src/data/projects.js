@@ -62,7 +62,7 @@ export const EXPERIMENTS = [
   },
   {
     id: 'chatbot-ia',
-    name: 'Chatbot IA local',
+    name: 'Chatbot IA',
     type: 'Assistant conversationnel sur un cas fictif',
     Icon: Bot,
     workMode: 'Projet d’entraînement',
