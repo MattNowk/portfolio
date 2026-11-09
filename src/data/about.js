@@ -16,8 +16,8 @@ export const BIO = [
 ]
 
 export const HARD_SKILLS = [
-  { category: 'Langages', items: ['HTML', 'CSS', 'JavaScript', 'PHP'] },
-  { category: 'Frameworks et CMS', items: ['React', 'Symfony', 'WordPress'] },
+  { category: 'Langages', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java'] },
+  { category: 'Frameworks et CMS', items: ['React', 'Symfony', 'Spring', 'WordPress'] },
   { category: 'Bases de données', items: ['MySQL', 'MariaDB', 'pgAdmin'] },
   { category: 'Mobile', items: ['Dart', 'Flutter', 'React Native'] },
   { category: 'DevOps', items: ['Docker', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Linux', 'Git'] },
