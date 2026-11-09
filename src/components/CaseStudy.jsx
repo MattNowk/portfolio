@@ -5,16 +5,33 @@ import './CaseStudy.css'
 // Étude de cas : l'essentiel est visible tout de suite (résumé, technologies, documents),
 // le détail (enjeux, réalisations, captures, bilan) se déplie à la demande.
 function CaseStudy({ project }) {
-  const { id, name, tagline, badges, summary, stakes, features, stack, screenshots, takeaways, documents } =
-    project
+  const {
+    id,
+    name,
+    tagline,
+    status,
+    badges,
+    summary,
+    stakes,
+    featuresTitle = 'Ce que j’ai réalisé',
+    features,
+    deliverables,
+    stack,
+    screenshots = [],
+    takeaways,
+    documents = [],
+  } = project
   const headingId = `${id}-title`
 
   return (
-    <article id={id} className="case-study" aria-labelledby={headingId}>
+    <article id={id} className="case-study" aria-labelledby={headingId} data-reveal>
       <header className="case-study__header">
-        <h4 id={headingId} className="case-study__name">
-          {name}
-        </h4>
+        <div className="case-study__title-row">
+          <h4 id={headingId} className="case-study__name">
+            {name}
+          </h4>
+          {status && <span className="case-study__status">{status}</span>}
+        </div>
         <p className="case-study__tagline">{tagline}</p>
         <ul className="case-study__badges" aria-label="Contexte du projet">
           {badges.map((badge) => (
@@ -33,6 +50,7 @@ function CaseStudy({ project }) {
               </li>
             ))}
           </ul>
+          {documents.length > 0 && (
           <div className="case-study__documents">
             {documents.map(({ label, detail, url }) => (
               <a key={label} className="case-study__document" href={url} target="_blank" rel="noopener noreferrer">
@@ -45,6 +63,7 @@ function CaseStudy({ project }) {
               </a>
             ))}
           </div>
+          )}
         </div>
       </div>
 
@@ -73,7 +92,7 @@ function CaseStudy({ project }) {
 
           <div className="case-study__block">
             <h5 className="case-study__subtitle">
-              Ce que j’ai réalisé
+              {featuresTitle}
             </h5>
             <dl className="case-study__features">
               {features.map(({ title, text }) => (
@@ -85,12 +104,25 @@ function CaseStudy({ project }) {
             </dl>
           </div>
 
-          <div className="case-study__block">
-            <h5 className="case-study__subtitle">
-              En images
-            </h5>
-            <ImageGallery images={screenshots} />
-          </div>
+          {deliverables && (
+            <div className="case-study__block">
+              <h5 className="case-study__subtitle">Livrables</h5>
+              <ul className="tag-list">
+                {deliverables.map((item) => (
+                  <li key={item} className="tag">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {screenshots.length > 0 && (
+            <div className="case-study__block">
+              <h5 className="case-study__subtitle">En images</h5>
+              <ImageGallery images={screenshots} />
+            </div>
+          )}
 
           <div className="case-study__block">
             <h5 className="case-study__subtitle">

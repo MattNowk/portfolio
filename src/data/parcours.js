@@ -57,10 +57,9 @@ export const FORMATIONS = [
       'Publicité web et référencement (SEO)',
     ],
     projects: {
-      label: 'Projets de groupe de fin de formation',
+      label: 'Projet d’examen',
       items: [
-        { name: 'Thé Tip Top', url: '' },
-        { name: 'Furious Duck', url: '' },
+        { name: 'Furious Ducks et Thé Tip Top', description: 'en cours', url: '#furious-ducks' },
       ],
     },
   },

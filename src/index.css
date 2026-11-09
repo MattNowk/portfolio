@@ -307,3 +307,49 @@ a:hover {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ===== Animations =====
+   Actives uniquement avec la classe `motion` (posée dans index.html si le visiteur
+   n'a pas demandé à réduire les animations). Sinon, tout est affiché directement. */
+
+/* Apparition au défilement */
+.motion [data-reveal] {
+  transition:
+    opacity 0.7s ease,
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  translate: 0 1.5rem;
+}
+
+/* Les atouts arrivent l'un après l'autre */
+.motion .strength:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.motion .strength:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.motion .strength:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* Le trait de cote des titres se trace quand la section apparaît */
+.motion .section__header .section__title::before {
+  transition: transform 0.6s 0.2s cubic-bezier(0.65, 0, 0.35, 1);
+  transform-origin: left center;
+}
+
+.motion .section__header:not(.is-revealed) .section__title::before {
+  transform: scaleX(0);
+}
+
+@media print {
+  .motion [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

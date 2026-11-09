@@ -7,7 +7,7 @@ function Section({ id, title, intro, className = '', children }) {
   return (
     <section id={id} className={`section ${className}`} aria-labelledby={headingId}>
       <div className="container">
-        <header className="section__header">
+        <header className="section__header" data-reveal>
           <h2 id={headingId} className="section__title">
             {title}
           </h2>

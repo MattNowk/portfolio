@@ -23,6 +23,10 @@
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
         document.documentElement.dataset.theme = theme
+        // Animations seulement si le visiteur n'a pas demandé à les réduire (voir useReveal.js).
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('motion')
+        }
       })()
     </script>
   </head>

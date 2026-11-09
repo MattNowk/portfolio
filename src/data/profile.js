@@ -7,14 +7,14 @@ export const PROFILE = {
   fullName: 'Matthieu Nowak',
   role: 'Développeur web full stack, bientôt architecte web',
   pitch:
-    'Je conçois et développe des applications web, de la maquette à la mise en production, principalement avec Symfony, React et WordPress. Trois années d’alternance m’ont appris à livrer des projets concrets, en autonomie comme en équipe agile.',
+    'Je conçois et développe des applications web de la maquette à la mise en production, avec Symfony, React et WordPress. Ce qui me distingue : je pense aussi la chaîne de livraison (Docker, CI/CD), l’accessibilité et l’usage raisonné de l’IA.',
   availability: 'Disponible à partir du 1er décembre 2026',
   // Cartouche de l'accueil : informations clés lues en un coup d'œil.
   keyFacts: [
     { label: 'Diplôme', value: 'Bac +4 Concepteur Développeur d’Applications' },
     { label: 'En cours', value: 'Mastère Architecte Web (Bac +5), examen le 23 novembre 2026' },
     { label: 'Expérience', value: '3 ans en entreprise, en autonomie et en équipe agile' },
-    { label: 'Technologies principales', value: 'Symfony, React, WordPress, Flutter' },
+    { label: 'Spécialités', value: 'Full stack, DevOps, accessibilité, IA en local' },
   ],
   photo: {
     url: portrait,

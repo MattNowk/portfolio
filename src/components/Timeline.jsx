@@ -41,7 +41,7 @@ function TimelineProjects({ label, items }) {
 
 function TimelineItem({ title, organization, location, period, details, projects, link }) {
   return (
-    <li className="timeline__item">
+    <li className="timeline__item" data-reveal>
       <p className="timeline__period">{period}</p>
       <div className="timeline__body">
         <h3 className="timeline__title">{title}</h3>

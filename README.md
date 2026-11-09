@@ -29,7 +29,13 @@ Objectif : WCAG 2.2 niveau AA (RGAA).
 - Animations réduites si le système le demande, pas de défilement horizontal jusqu'à 320 px.
 - Textes alignés à gauche (pas de justification, plus lisible notamment pour les personnes dyslexiques).
 
-Vérification : audit automatique axe-core (0 erreur) ; à compléter par un test au lecteur d'écran (NVDA).
+Vérification automatique : `npm run test:a11y` (après `npm run build`) lance axe-core sur le site construit,
+en thème clair et sombre, sur ordinateur et mobile. `npm run ci` enchaîne lint, build et audit,
+comme le fait GitHub Actions avant chaque mise en ligne : la moindre erreur bloque le déploiement.
+À compléter de temps en temps par un test au lecteur d'écran (NVDA).
+
+Les animations ne s'activent que si le système du visiteur n'a pas demandé à les réduire
+(classe `motion` posée dans `index.html`, voir `src/hooks/useReveal.js`).
 
 ## Refonte 2026 et retour en arrière (rollback)
 

@@ -21,10 +21,11 @@ export const HARD_SKILLS = [
   { category: 'Frameworks et CMS', items: ['React', 'Symfony', 'WordPress'] },
   { category: 'Bases de données', items: ['MySQL', 'MariaDB', 'pgAdmin'] },
   { category: 'Mobile', items: ['Dart', 'Flutter', 'React Native'] },
-  { category: 'DevOps et outils', items: ['Git', 'CI/CD', 'Docker', 'Vite', 'Figma'] },
-  { category: 'Intelligence artificielle', items: ['Maîtrise des outils d’IA'] },
+  { category: 'DevOps', items: ['Docker', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Linux', 'Git'] },
+  { category: 'Qualité et accessibilité', items: ['RGAA / WCAG', 'Audit axe-core', 'Tests unitaires', 'RGPD'] },
+  { category: 'Intelligence artificielle', items: ['Modèles de langage en local', 'Chatbot', 'Outils d’IA générative'] },
   { category: 'Connaissances métier', items: ['Processus de recrutement'] },
-  { category: 'Autres', items: ['API REST', 'WinDev', 'WebDev'] },
+  { category: 'Autres', items: ['API REST', 'Vite', 'Figma', 'WinDev', 'WebDev'] },
 ]
 
 export const SOFT_SKILLS = [

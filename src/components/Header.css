@@ -69,7 +69,7 @@
 }
 
 /* En dessous, les liens ne tiennent plus sur une ligne : menu déroulant. */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .header__burger {
     display: inline-grid;
   }
