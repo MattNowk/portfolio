@@ -1,32 +1,37 @@
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import ScrollRail from './components/ScrollRail.jsx'
 import SectionTopButton from './components/SectionTopButton.jsx'
 import Accueil from './sections/Accueil.jsx'
-import APropos from './sections/APropos.jsx'
-import Parcours from './sections/Parcours.jsx'
+import Competences from './sections/Competences.jsx'
+import Experiences from './sections/Experiences.jsx'
 import Projets from './sections/Projets.jsx'
+import Formations from './sections/Formations.jsx'
+import APropos from './sections/APropos.jsx'
 import Contact from './sections/Contact.jsx'
 import { SECTIONS, SECTION_IDS } from './data/sections.js'
 import { useScrollSpy } from './hooks/useScrollSpy.js'
 
 function App() {
-  const { activeIndex, progress, markers, isDeepInSection } = useScrollSpy(SECTION_IDS)
+  const { activeIndex, isDeepInSection } = useScrollSpy(SECTION_IDS)
   const activeSection = SECTIONS[activeIndex]
 
   return (
     <>
+      <a className="skip-link" href="#contenu">
+        Aller au contenu
+      </a>
       <Header activeId={activeSection.id} />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Accueil />
-        <APropos />
-        <Parcours />
+        <Competences />
+        <Experiences />
         <Projets />
+        <Formations />
+        <APropos />
         <Contact />
       </main>
       <Footer />
-      <ScrollRail activeIndex={activeIndex} progress={progress} markers={markers} />
-      <SectionTopButton section={activeSection} isVisible={isDeepInSection} />
+      <SectionTopButton section={activeSection} isVisible={isDeepInSection && activeIndex > 0} />
     </>
   )
 }

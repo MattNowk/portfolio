@@ -1,131 +1,197 @@
 .case-study {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
-  display: grid;
-  gap: 2.5rem;
-  margin-top: 3rem;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius) * 2);
-  background: var(--color-bg);
+  border: 1.5px solid var(--color-text);
+  background: var(--color-surface);
 }
 
-/* ----- En-tête ----- */
+.case-study__header {
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem) 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.case-study__name {
+  font-size: var(--step-3);
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.case-study__tagline {
+  color: var(--color-accent);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
 
 .case-study__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+  font-weight: 500;
 }
 
-.case-study__badges li {
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
-  color: var(--color-accent);
-  font-size: 0.8rem;
-  font-weight: 600;
+/* Séparateur entre les éléments du contexte : simple trait vertical */
+.case-study__badges li + li {
+  position: relative;
 }
 
-.case-study__name {
-  margin-top: 1rem;
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
+.case-study__badges li + li::before {
+  content: '';
+  position: absolute;
+  top: 0.25em;
+  bottom: 0.25em;
+  left: -0.65rem;
+  width: 1px;
+  background: var(--color-border-strong);
 }
 
-.case-study__tagline {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-accent);
+.case-study__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
 }
 
 .case-study__summary {
-  margin-top: 1rem;
-  color: var(--color-text-muted);
+  max-width: var(--text-width);
 }
 
-/* ----- Blocs ----- */
-
-.case-study__subtitle {
-  margin-bottom: 1rem;
-  font-size: 1.25rem;
-}
-
-.case-study__stakes {
+.case-study__aside {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.case-study__stakes li {
-  padding: 1.25rem;
-  border-left: 3px solid var(--color-accent);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-}
-
-.case-study__stakes p {
-  margin-top: 0.4rem;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-}
-
-.case-study__features {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem 2rem;
-  margin: 0;
-}
-
-.case-study__features dt {
-  font-weight: 700;
-}
-
-.case-study__features dd {
-  margin: 0.25rem 0 0;
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-}
-
-.case-study__stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.case-study__stack li {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: 0.8rem;
-}
-
-.case-study__takeaways {
-  color: var(--color-text-muted);
+  align-content: start;
+  gap: 1.25rem;
 }
 
 .case-study__documents {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  gap: 0.6rem;
+}
+
+.case-study__document {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.case-study__document:hover {
+  background: var(--color-accent-soft);
+  text-decoration: none;
+}
+
+.case-study__document svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
 }
 
 .case-study__document-detail {
-  white-space: nowrap;
+  display: block;
+  color: var(--color-text-muted);
   font-size: 0.8rem;
-  font-weight: 400;
-  opacity: 0.8;
+  font-weight: 500;
 }
 
-@media (max-width: 900px) {
-  .case-study__stakes {
-    grid-template-columns: 1fr;
-  }
+/* ----- Détail dépliable ----- */
+.case-study__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
 }
 
-@media (max-width: 640px) {
-  .case-study__features {
+.case-study__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.case-study__toggle:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+.case-study__toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.case-study__toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: rotate var(--transition);
+}
+
+.case-study__details[open] .case-study__toggle svg {
+  rotate: 180deg;
+}
+
+.case-study__more {
+  display: grid;
+  gap: 2.5rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2rem) 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.case-study__subtitle {
+  margin-bottom: 1rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.case-study__stakes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.case-study__stakes li {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-accent);
+}
+
+.case-study__stakes p,
+.case-study__features dd,
+.case-study__takeaways {
+  color: var(--color-text-muted);
+}
+
+.case-study__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.case-study__features > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.case-study__features dt {
+  font-weight: 650;
+}
+
+.case-study__takeaways {
+  max-width: var(--text-width);
+}
+
+@media (max-width: 860px) {
+  .case-study__overview {
     grid-template-columns: 1fr;
   }
 }

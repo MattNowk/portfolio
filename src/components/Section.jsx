@@ -1,30 +1,20 @@
 import './Section.css'
 
-// Conteneur commun à toutes les sections du one page.
-// `aside` : contenu facultatif affiché à droite (à gauche du texte sur mobile).
-function Section({ id, title, headingLevel = 2, className = '', aside, children }) {
-  const Heading = `h${headingLevel}`
+// Conteneur commun aux sections du one page : titre (h2) et introduction facultative.
+function Section({ id, title, intro, className = '', children }) {
   const headingId = `${id}-title`
-
-  const content = (
-    <>
-      <Heading id={headingId} className="section__title">
-        {title}
-      </Heading>
-      {children}
-    </>
-  )
 
   return (
     <section id={id} className={`section ${className}`} aria-labelledby={headingId}>
-      {aside ? (
-        <div className="container section__split">
-          <div>{content}</div>
-          {aside}
-        </div>
-      ) : (
-        <div className="container">{content}</div>
-      )}
+      <div className="container">
+        <header className="section__header">
+          <h2 id={headingId} className="section__title">
+            {title}
+          </h2>
+          {intro && <p className="section__intro">{intro}</p>}
+        </header>
+        {children}
+      </div>
     </section>
   )
 }

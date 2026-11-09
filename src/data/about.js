@@ -10,9 +10,10 @@ import {
 
 // Contenu de la section « À propos de moi ».
 
+// Présentation personnelle (section « À propos »). Le résumé professionnel est dans profile.js.
 export const BIO = [
-  'Je m’appelle Matthieu Nowak, j’ai 24 ans. Diplômé d’un Bac +4 Concepteur Développeur d’Applications, je passe le 23 novembre 2026 l’examen du Mastère Architecte Web (Bac +5). Je cumule trois années d’expérience en alternance, durant lesquelles j’ai conçu, développé et maintenu des sites et applications web.',
-  'Autonome, curieux et à l’aise en équipe, je cherche avant tout un environnement qui favorise la bienveillance, la cohésion d’équipe et la montée en compétences.',
+  'Je m’appelle Matthieu, j’ai 24 ans. Autonome, curieux et à l’aise en équipe, je cherche avant tout un environnement qui favorise la bienveillance, la cohésion d’équipe et la montée en compétences.',
+  'En dehors du code, je suis passionné de jeux vidéo, de musique, de cinéma et de séries… et de nourriture.',
 ]
 
 export const HARD_SKILLS = [

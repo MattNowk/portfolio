@@ -1,13 +1,16 @@
-import { BriefcaseBusiness, FolderOpen, House, Mail, User } from 'lucide-react'
-
-// Source unique des sections : utilisée par le menu, la barre de progression
-// et le bouton de retour. L'ordre ici doit suivre l'ordre d'affichage.
+// Source unique des sections : utilisée par le menu et le bouton de retour.
+// L'ordre ici doit suivre l'ordre d'affichage (App.jsx).
+// `inNav: false` : section non listée dans le menu (le nom renvoie déjà à l'accueil).
 export const SECTIONS = [
-  { id: 'accueil', label: 'Accueil', Icon: House },
-  { id: 'a-propos', label: 'À propos de moi', Icon: User },
-  { id: 'parcours', label: 'Parcours', Icon: BriefcaseBusiness },
-  { id: 'projets', label: 'Mes projets', Icon: FolderOpen },
-  { id: 'contact', label: 'Contactez-moi', Icon: Mail },
+  { id: 'accueil', label: 'Accueil', inNav: false },
+  { id: 'competences', label: 'Compétences' },
+  { id: 'experiences', label: 'Expériences' },
+  { id: 'projets', label: 'Projets' },
+  { id: 'formations', label: 'Formations' },
+  { id: 'a-propos', label: 'À propos' },
+  { id: 'contact', label: 'Contact' },
 ]
+
+export const NAV_SECTIONS = SECTIONS.filter((section) => section.inNav !== false)
 
 export const SECTION_IDS = SECTIONS.map((section) => section.id)

@@ -26,8 +26,9 @@ function PosterRanking({ items }) {
           className="culture__poster"
           style={{ '--covers': Math.max(covers.length, 1) }}
         >
-          <span className="culture__rank" aria-label={`Numéro ${index + 1}`}>
-            {index + 1}
+          <span className="culture__rank">
+            <span aria-hidden="true">{index + 1}</span>
+            <span className="sr-only">Numéro {index + 1} :</span>
           </span>
           <div className="culture__poster-covers">
             {covers.length > 0 ? (
@@ -50,7 +51,7 @@ function FavoriteCulture() {
       <h3 className="culture__title">Mes coups de cœur</h3>
 
       <div className="culture__cards">
-        <Card title={<CardTitle Icon={Music}>Artistes</CardTitle>}>
+        <Card headingLevel={4} title={<CardTitle Icon={Music}>Artistes</CardTitle>}>
           <ul className="culture__artists">
             {FAVORITE_ARTISTS.map(({ artist, song, songUrl }) => (
               <li key={artist}>
@@ -65,11 +66,11 @@ function FavoriteCulture() {
           </ul>
         </Card>
 
-        <Card title={<CardTitle Icon={Clapperboard}>Top 3 films</CardTitle>}>
+        <Card headingLevel={4} title={<CardTitle Icon={Clapperboard}>Top 3 films</CardTitle>}>
           <PosterRanking items={FAVORITE_MOVIES} />
         </Card>
 
-        <Card title={<CardTitle Icon={Tv}>Top 5 séries</CardTitle>}>
+        <Card headingLevel={4} title={<CardTitle Icon={Tv}>Top 5 séries</CardTitle>}>
           <PosterRanking items={FAVORITE_SERIES} />
         </Card>
       </div>

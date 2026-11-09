@@ -1,4 +1,5 @@
 import CvLink from './CvLink.jsx'
+import SocialLinks from './SocialLinks.jsx'
 import { PROFILE } from '../data/profile.js'
 import './Footer.css'
 
@@ -9,9 +10,10 @@ function Footer() {
     <footer className="footer">
       <div className="footer__inner container">
         <p>
-          © {CURRENT_YEAR} {PROFILE.fullName}. Tous droits réservés.
+          © {CURRENT_YEAR} {PROFILE.fullName}
         </p>
-        <CvLink className="footer__cv">Voir mon CV</CvLink>
+        <SocialLinks variant="compact" />
+        <CvLink className="footer__cv">Télécharger mon CV</CvLink>
       </div>
     </footer>
   )

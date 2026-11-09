@@ -5,22 +5,36 @@ import { CRAZY, GAMELAB, GAMETEST } from '../data/caseStudies.js'
 import { PROJECTS } from '../data/projects.js'
 import './Projets.css'
 
-function ProjectCard({ name, period, type, Icon, workMode, description, tags }) {
+// Ordre des études de cas : du projet le plus complet au plus ancien.
+const CASE_STUDIES = [GAMELAB, CRAZY, GAMETEST]
+
+function ProjectRow({ name, period, type, Icon, workMode, description, tags }) {
   const WorkModeIcon = workMode === 'En équipe' ? Users : User
 
   return (
-    <article className="project">
-      <header className="project__header">
+    <li className="project">
+      <div className="project__heading">
         <span className="project__icon">
           <Icon aria-hidden="true" />
         </span>
         <div>
-          <h3 className="project__name">{name}</h3>
+          <h4 className="project__name">{name}</h4>
           <p className="project__type">{type}</p>
         </div>
-      </header>
+      </div>
 
-      <ul className="project__meta">
+      <div className="project__content">
+        <p>{description}</p>
+        <ul className="tag-list" aria-label={`Technologies et méthodes du projet ${name}`}>
+          {tags.map((tag) => (
+            <li key={tag} className="tag">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul className="project__meta" aria-label="Contexte">
         <li>
           <CalendarDays aria-hidden="true" />
           {period}
@@ -30,33 +44,30 @@ function ProjectCard({ name, period, type, Icon, workMode, description, tags }) 
           {workMode}
         </li>
       </ul>
-
-      <p className="project__description">{description}</p>
-
-      <ul className="project__tags" aria-label="Technologies et méthodes">
-        {tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-    </article>
+    </li>
   )
 }
 
 function Projets() {
   return (
-    <Section id="projets" title="Mes projets">
-      <p className="projets__intro">
-        Des projets réalisés en entreprise, de la conception à la mise en production.
-      </p>
-      <div className="projets__grid">
+    <Section
+      id="projets"
+      title="Projets"
+      intro="Des projets livrés en entreprise, puis trois études de cas détaillées, de la conception à la mise en production."
+    >
+      <h3 className="subsection-title">En entreprise</h3>
+      <ul className="projects">
         {PROJECTS.map((project) => (
-          <ProjectCard key={`${project.name}-${project.period}`} {...project} />
+          <ProjectRow key={`${project.name}-${project.period}`} {...project} />
+        ))}
+      </ul>
+
+      <h3 className="subsection-title projets__case-title">Études de cas</h3>
+      <div className="projets__cases">
+        {CASE_STUDIES.map((project) => (
+          <CaseStudy key={project.id} project={project} />
         ))}
       </div>
-
-      {[CRAZY, GAMETEST, GAMELAB].map((project) => (
-        <CaseStudy key={project.id} project={project} />
-      ))}
     </Section>
   )
 }
