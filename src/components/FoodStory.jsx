@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
+import { Play } from 'lucide-react'
 import { PROFILE } from '../data/profile.js'
 import fishAndChipsVideo from '../assets/videos/fish-and-chips.mp4'
-import './Portrait.css'
 import './FoodStory.css'
 
-// Photo ronde qui joue la vidéo d'origine (sans son) :
-// au survol à la souris, ou au toucher / clavier sur mobile.
+// Photo de profil qui joue la vidéo d'origine (sans son) :
+// au survol à la souris, ou au toucher / clavier (Entrée, Espace).
 function FoodStory() {
   const videoRef = useRef(null)
   const pointerTypeRef = useRef('')
@@ -33,11 +33,11 @@ function FoodStory() {
   }
 
   return (
-    <div className="food-story">
+    <figure className="food-story">
       <button
         type="button"
-        className={`portrait food-story__media ${isPlaying ? 'is-playing' : ''}`}
-        aria-label="Voir la vidéo du fish and chips"
+        className={`food-story__media ${isPlaying ? 'is-playing' : ''}`}
+        aria-label="Lire la vidéo du fish and chips, sans son"
         aria-pressed={isPlaying}
         onPointerDown={(event) => (pointerTypeRef.current = event.pointerType)}
         onPointerEnter={(event) => {
@@ -45,23 +45,19 @@ function FoodStory() {
           if (event.pointerType === 'mouse') play()
         }}
         onPointerLeave={(event) => event.pointerType === 'mouse' && stop()}
+        onKeyDown={() => (pointerTypeRef.current = 'keyboard')}
         onClick={handleClick}
       >
         <img src={PROFILE.photo.url} alt="" width="360" height="360" loading="lazy" />
         <video ref={videoRef} src={fishAndChipsVideo} muted loop playsInline preload="metadata" />
+        <span className="food-story__badge" aria-hidden="true">
+          <Play />
+        </span>
       </button>
-
-      <div className="food-story__text">
-        <h3 className="food-story__title">Et surtout… la nourriture</h3>
-        <p>
-          Ma photo de profil a une histoire : elle vient de mon enthousiasme, à Londres, devant un
-          fish and chips qui venait d’arriver sur la table. Je crois qu’elle me résume assez bien.
-        </p>
-        <p className="food-story__hint">
-          Passez la souris sur la photo pour voir la scène (sur mobile, touchez-la).
-        </p>
-      </div>
-    </div>
+      <figcaption className="food-story__caption">
+        Survolez ou touchez la photo pour voir la scène.
+      </figcaption>
+    </figure>
   )
 }
 

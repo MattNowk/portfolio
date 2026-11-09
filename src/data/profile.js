@@ -7,7 +7,7 @@ export const PROFILE = {
   fullName: 'Matthieu Nowak',
   role: 'Développeur web full stack, bientôt architecte web',
   pitch:
-    'Je conçois et développe des applications web de la maquette à la mise en production, avec Symfony, React et WordPress. Ce qui me distingue : je pense aussi la chaîne de livraison (Docker, CI/CD), l’accessibilité et l’usage raisonné de l’IA.',
+    'Je conçois et développe des applications web de la maquette à la mise en production, avec Symfony, React et WordPress. J’attache aussi de l’importance à la mise en production (Docker, CI/CD), à l’accessibilité et à un usage réfléchi de l’IA.',
   availability: 'Disponible à partir du 1er décembre 2026',
   // Cartouche de l'accueil : informations clés lues en un coup d'œil.
   keyFacts: [

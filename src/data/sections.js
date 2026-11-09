@@ -3,7 +3,7 @@
 // `inNav: false` : section non listée dans le menu (le nom renvoie déjà à l'accueil).
 export const SECTIONS = [
   { id: 'accueil', label: 'Accueil', inNav: false },
-  { id: 'atouts', label: 'Atouts' },
+  { id: 'approche', label: 'Approche' },
   { id: 'competences', label: 'Compétences' },
   { id: 'experiences', label: 'Expériences' },
   { id: 'projets', label: 'Projets' },

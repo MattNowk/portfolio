@@ -10,10 +10,9 @@ import {
 
 // Contenu de la section « À propos de moi ».
 
-// Présentation personnelle (section « À propos »). Le résumé professionnel est dans profile.js.
+// Présentation personnelle (section « En dehors du code »). Le résumé professionnel est dans profile.js.
 export const BIO = [
   'Je m’appelle Matthieu, j’ai 24 ans. Autonome, curieux et à l’aise en équipe, je cherche avant tout un environnement qui favorise la bienveillance, la cohésion d’équipe et la montée en compétences.',
-  'En dehors du code, je suis passionné de jeux vidéo, de musique, de cinéma et de séries… et de nourriture.',
 ]
 
 export const HARD_SKILLS = [

@@ -2,7 +2,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import SectionTopButton from './components/SectionTopButton.jsx'
 import Accueil from './sections/Accueil.jsx'
-import Atouts from './sections/Atouts.jsx'
+import Approche from './sections/Approche.jsx'
 import Competences from './sections/Competences.jsx'
 import Experiences from './sections/Experiences.jsx'
 import Projets from './sections/Projets.jsx'
@@ -26,7 +26,7 @@ function App() {
       <Header activeId={activeSection.id} />
       <main id="contenu" tabIndex={-1}>
         <Accueil />
-        <Atouts />
+        <Approche />
         <Competences />
         <Experiences />
         <Projets />

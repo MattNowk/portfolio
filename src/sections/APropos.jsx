@@ -6,27 +6,44 @@ import FoodStory from '../components/FoodStory.jsx'
 import { BIO, INTERESTS } from '../data/about.js'
 import './APropos.css'
 
-// Le côté humain : présentation courte, centres d'intérêt,
-// et mes classements (jeux, films, séries) repliés pour garder la page concise.
+// Le côté humain : la photo (qui lance la vidéo) à gauche, la présentation rangée en lignes à droite,
+// puis mes classements (jeux, films, séries) repliés pour garder la page concise.
 function APropos() {
   return (
     <Section id="a-propos" title="En dehors du code">
-      <div className="about">
+      <div className="about" data-reveal>
+        <FoodStory />
+
         <div className="about__text">
           {BIO.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} className="about__bio">
+              {paragraph}
+            </p>
           ))}
-          <ul className="about__interests" aria-label="Centres d’intérêt">
-            {INTERESTS.map(({ label, Icon }) => (
-              <li key={label}>
-                <Icon aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        <FoodStory />
+          <dl className="about__rows">
+            <div className="about__row">
+              <dt>Centres d’intérêt</dt>
+              <dd>
+                <ul className="about__interests">
+                  {INTERESTS.map(({ label, Icon }) => (
+                    <li key={label}>
+                      <Icon aria-hidden="true" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div className="about__row">
+              <dt>L’histoire de la photo</dt>
+              <dd>
+                Elle vient de mon enthousiasme, à Londres, devant un fish and chips qui venait
+                d’arriver sur la table. Je crois qu’elle me résume assez bien.
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
       <details className="about__favorites">
