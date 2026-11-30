@@ -8,7 +8,7 @@ export const PROFILE = {
   role: 'Développeur web full stack, bientôt architecte web',
   pitch:
     'Je conçois et développe des applications web, de la maquette à l’application en ligne, avec Symfony, React et WordPress. J’attache aussi de l’importance à la mise en production (Docker, CI/CD), à l’accessibilité et à un usage responsable de l’IA.',
-  availability: 'Disponible à partir du 1er décembre 2026',
+  availability: 'Disponible immédiatement',
   // Cartouche de l'accueil : informations clés lues en un coup d'œil.
   keyFacts: [
     { label: 'Diplôme', value: 'Bac +4 Concepteur Développeur d’Applications' },
@@ -32,6 +32,6 @@ export const PROFILE = {
     backloggd: 'https://backloggd.com/u/MA2T/',
   },
   cv: {
-    url: `${import.meta.env.BASE_URL}CV.pdf`,
+    url: `${import.meta.env.BASE_URL}CV2026.pdf`,
   },
 }
