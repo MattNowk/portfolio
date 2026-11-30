@@ -1,10 +1,13 @@
-# Construit le site avec Vite et le publie sur GitHub Pages à chaque push sur main.
+# Vérifie, construit et publie le site sur GitHub Pages à chaque push sur main.
+# Étapes : lint du code → build Vite → audit d'accessibilité (axe-core, WCAG A/AA) → déploiement.
+# Si le lint ou l'audit échoue, rien n'est mis en ligne.
+# Sur les autres branches et les pull requests, seules les vérifications sont lancées.
 # Réglage requis : Settings > Pages > Build and deployment > Source = « GitHub Actions ».
-name: Déploiement GitHub Pages
+name: Vérification et déploiement
 
 on:
   push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,16 +31,30 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run build
+
+      - name: Lint du code
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Installation du navigateur de test
+        run: npx playwright install --with-deps chromium
+
+      - name: Audit d'accessibilité (WCAG A/AA)
+        run: npm run test:a11y
 
       - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

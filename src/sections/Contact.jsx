@@ -6,10 +6,10 @@ import { PROFILE } from '../data/profile.js'
 import './Contact.css'
 
 // Le site est statique (GitHub Pages) : pas de formulaire, mais un lien mailto:
-// qui ouvre la messagerie du visiteur (Outlook, Mail…) avec l'adresse et l'objet préremplis.
+// qui ouvre la messagerie du visiteur avec l'adresse et l'objet préremplis.
 const MAIL_SUBJECT = 'Prise de contact depuis votre portfolio'
 const MAILTO_URL = `mailto:${PROFILE.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}`
-const COPIED_DURATION_MS = 2000
+const COPIED_DURATION_MS = 2500
 
 function Contact() {
   const [isCopied, setIsCopied] = useState(false)
@@ -25,17 +25,22 @@ function Contact() {
   }
 
   return (
-    <Section id="contact" title="Contactez-moi">
-      <p className="contact__intro">
-        Une question, une opportunité ou simplement envie d’échanger ? Écrivez-moi, je réponds
-        rapidement.
-      </p>
+    <Section
+      id="contact"
+      title="Contact"
+      intro="Un poste, une mission ou une question sur un projet ? Écrivez-moi, je réponds rapidement."
+    >
+      <div className="contact">
+        <p className="contact__availability">
+          <span className="contact__dot" aria-hidden="true" />
+          {PROFILE.availability}
+        </p>
 
-      <div className="contact__card">
-        <Mail className="contact__icon" aria-hidden="true" />
-        <a className="contact__email" href={MAILTO_URL}>
-          {PROFILE.email}
-        </a>
+        <p className="contact__email-line">
+          <a className="contact__email" href={MAILTO_URL}>
+            {PROFILE.email}
+          </a>
+        </p>
 
         <div className="contact__actions">
           <a className="button" href={MAILTO_URL}>
@@ -53,12 +58,13 @@ function Contact() {
             rel="noopener noreferrer"
           >
             <FaLinkedin aria-hidden="true" />
-            LinkedIn
+            Me suivre sur LinkedIn
             <span className="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
 
-        <p className="sr-only" aria-live="polite">
+        {/* Annonce la copie aux lecteurs d'écran */}
+        <p className="sr-only" role="status">
           {isCopied ? 'Adresse e-mail copiée dans le presse-papiers.' : ''}
         </p>
       </div>

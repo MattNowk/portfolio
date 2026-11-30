@@ -1,6 +1,6 @@
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -18,12 +18,11 @@
   font: inherit;
   text-align: left;
   cursor: zoom-in;
-  transition: border-color var(--transition), translate var(--transition);
+  transition: border-color var(--transition);
 }
 
 .gallery__item:hover {
   border-color: var(--color-accent);
-  translate: 0 -3px;
 }
 
 .gallery__item img {

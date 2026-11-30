@@ -217,3 +217,73 @@ export const CRAZY = {
     'Mon premier projet en équipe et en méthode agile. Le rôle de Scrum Master m’a beaucoup plu : aider là où il le faut pour que le projet avance.',
   documents: [{ label: 'Ma contribution', detail: 'PDF, 2 pages', url: publicFile('projet-crazy.pdf') }],
 }
+
+// Projet d'examen du Mastère, en cours : on décrit le périmètre, pas encore de résultats.
+// Ajouter `screenshots` et `documents` après la soutenance, et remplacer `takeaways`.
+export const FURIOUS_DUCKS = {
+  id: 'furious-ducks',
+  name: 'Furious Ducks et Thé Tip Top',
+  tagline: 'Industrialiser la production d’une agence web, puis l’éprouver sur un jeu-concours',
+  status: 'En cours',
+  badges: ['Projet d’examen', 'Mastère Architecte Web', 'ForEach Academy', '2026', 'En groupe', 'Mise en situation fictive'],
+  summary:
+    'Une agence web de 45 personnes, désorganisée après 15 ans en cycle en V, doit passer à l’agile et industrialiser sa production. Le workflow conçu est ensuite éprouvé sur son premier client, Thé Tip Top : le site d’un jeu-concours de 500 000 tickets, tous gagnants, avec une répartition des lots garantie.',
+  stakes: [
+    {
+      title: 'Industrialiser la production',
+      text: 'Remplacer le cycle en V par une organisation agile et un workflow commun à tous les projets de l’agence : sites vitrines, sites PHP ou Node.js, applications mobiles.',
+    },
+    {
+      title: 'Tout en conteneurs, tout open source',
+      text: 'Serveurs Linux, outils et environnements (tests, préproduction, production) entièrement basés sur Docker, avec des briques open source.',
+    },
+    {
+      title: 'Un jeu-concours fiable et conforme',
+      text: '500 000 codes générés dès le départ avec leur gain associé pour respecter les pourcentages, tirages au sort côté serveur, RGPD, accessibilité et démarche RSE.',
+    },
+  ],
+  featuresTitle: 'Le périmètre du projet',
+  features: [
+    {
+      title: 'Intégration continue',
+      text: 'Pipelines Jenkins décrits dans des Jenkinsfiles versionnés : les développeurs font évoluer le workflow sans avoir accès au serveur CI.',
+    },
+    {
+      title: 'Déploiements automatisés',
+      text: 'Serveurs de développement et de préproduction déployés automatiquement, images Docker construites et stockées par la CI, mise en production maîtrisée.',
+    },
+    {
+      title: 'Qualité',
+      text: 'Tests unitaires et fonctionnels à chaque build, rapports de tests conservés, optimisation des assets (minification, compression).',
+    },
+    {
+      title: 'Exploitation',
+      text: 'Sauvegardes automatisées du workflow et de tous les projets, métriques et supervision des services.',
+    },
+    {
+      title: 'Le site du jeu-concours',
+      text: 'Une API et une webApp : inscription classique ou via Google et Facebook, saisie des tickets, historique des gains, espace boutique pour remettre les lots.',
+    },
+    {
+      title: 'Pilotage',
+      text: 'Statistiques du jeu pour les administrateurs (tickets, lots, profils des gagnants) et données exploitables pour l’emailing, dans le respect du RGPD.',
+    },
+  ],
+  deliverables: [
+    'Cahier des spécifications techniques',
+    'Diagramme d’infrastructure',
+    'Diagrammes UML et BPMN',
+    'Analyse des risques',
+    'Estimation des coûts',
+    'Procédures utilisateurs',
+    'Fiche de poste et formation',
+    'Étude marketing',
+    'Charte graphique',
+    'Planning Gantt',
+  ],
+  stack: ['Docker', 'Linux', 'Jenkins', 'Git', 'CI/CD', 'Tests automatisés', 'Sauvegardes', 'Supervision', 'API REST', 'OAuth', 'RGPD', 'Accessibilité'],
+  screenshots: [],
+  takeaways:
+    'Projet en cours de réalisation pour la soutenance du Mastère. Les captures, les choix techniques détaillés et le bilan seront ajoutés ici ensuite.',
+  documents: [],
+}

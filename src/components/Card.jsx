@@ -1,10 +1,12 @@
 import './Card.css'
 
 // Carte à bordure fine avec un titre.
-function Card({ title, className = '', children }) {
+function Card({ title, headingLevel = 3, className = '', children }) {
+  const Heading = `h${headingLevel}`
+
   return (
     <article className={`card ${className}`}>
-      <h3 className="card__title">{title}</h3>
+      <Heading className="card__title">{title}</Heading>
       {children}
     </article>
   )

@@ -2,17 +2,16 @@
 
 export const EXPERIENCES = [
   {
-    title: 'Développeur WinDev / WebDev (full stack)',
+    title: 'Concepteur Développeur d’Applications (alternance)',
     organization: 'Clicconcept',
     location: 'Télétravail complet',
     period: 'Sept. 2025 – nov. 2026',
     details: [
-      'Prise en charge de tickets : améliorations et corrections de bugs sur des applications WinDev / WebDev',
-      'Maquettage des interfaces avant développement',
-      'Modélisation UML avec StarUML',
-      'Alimentation de bases de données',
-      'Tests complets avant chaque livraison',
-      'Travail en méthode agile',
+      'Conception et développement d’évolutions sur des applications de gestion métier (desktop et web), de la prise en charge du ticket à la livraison',
+      'Conception technique : modélisation UML (StarUML), maquettage des interfaces',
+      'Gestion et alimentation des bases de données SQL',
+      'Tests complets avant chaque mise en production, correction de bugs et maintenance corrective',
+      'Travail en équipe agile (daily meetings, sprints), 100 % en télétravail',
     ],
   },
   {
@@ -25,6 +24,7 @@ export const EXPERIENCES = [
       'Site de formation pour les professionnels de santé (Symfony, React, Tailwind), puis migré vers WordPress',
       "Site institutionnel d'Almadia (Symfony, React, Tailwind), puis migré vers WordPress",
       'Conception et développement de plugins WordPress sur mesure pour ces deux sites',
+      'Versionnement Git et participation à la chaîne CI/CD : build, tests et déploiement des applications',
       'Maquettage et maintenance des sites',
       'Méthodes agiles avec Trello et Notion',
     ],
@@ -57,10 +57,9 @@ export const FORMATIONS = [
       'Publicité web et référencement (SEO)',
     ],
     projects: {
-      label: 'Projets de groupe de fin de formation',
+      label: 'Projet d’examen',
       items: [
-        { name: 'Thé Tip Top', url: '' },
-        { name: 'Furious Duck', url: '' },
+        { name: 'Furious Ducks et Thé Tip Top', description: 'en cours', url: '#furious-ducks' },
       ],
     },
   },

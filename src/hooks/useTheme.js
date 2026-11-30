@@ -4,12 +4,9 @@ const THEME_STORAGE_KEY = 'theme'
 const DARK = 'dark'
 const LIGHT = 'light'
 
-function readStoredTheme() {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === LIGHT ? LIGHT : DARK
-  } catch {
-    return DARK
-  }
+// Le thème initial est posé par le script de index.html (choix enregistré ou préférence système).
+function readInitialTheme() {
+  return document.documentElement.dataset.theme === DARK ? DARK : LIGHT
 }
 
 function storeTheme(theme) {
@@ -21,15 +18,20 @@ function storeTheme(theme) {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(readStoredTheme)
+  const [theme, setTheme] = useState(readInitialTheme)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    storeTheme(theme)
   }, [theme])
 
+  // On n'enregistre le thème que lorsque le visiteur le choisit explicitement :
+  // sinon le site continue de suivre la préférence du système.
   const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === DARK ? LIGHT : DARK))
+    setTheme((current) => {
+      const next = current === DARK ? LIGHT : DARK
+      storeTheme(next)
+      return next
+    })
   }, [])
 
   return { isDark: theme === DARK, toggleTheme }

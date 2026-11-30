@@ -3,8 +3,8 @@
   top: 0;
   z-index: 20;
   height: var(--header-height);
-  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -16,21 +16,17 @@
 }
 
 .header__logo {
-  display: flex;
-  flex-direction: column;
   margin-right: auto;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: var(--step-1);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
   color: var(--color-text);
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.header__logo-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.header__logo:hover {
   color: var(--color-accent);
 }
 
@@ -39,10 +35,11 @@
   gap: 0.25rem;
 }
 
+/* Lien actif : souligné épais, comme un trait de repère (pas seulement une couleur). */
 .header__link {
   display: block;
-  padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-pill);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
   color: var(--color-text-muted);
   font-weight: 500;
   text-decoration: none;
@@ -51,12 +48,14 @@
 
 .header__link:hover {
   color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-accent-soft);
 }
 
 .header__link.is-active {
-  color: var(--color-on-accent);
-  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 650;
+  text-decoration: underline 2px var(--color-accent);
+  text-underline-offset: 0.45em;
 }
 
 .header__actions {
@@ -69,19 +68,20 @@
   display: none;
 }
 
-/* En dessous, les cinq liens ne tiennent plus sur une ligne : menu déroulant. */
-@media (max-width: 1200px) {
+/* En dessous, les liens ne tiennent plus sur une ligne : menu déroulant. */
+@media (max-width: 1180px) {
   .header__burger {
-    display: inline-flex;
+    display: inline-grid;
   }
 
   .header__nav {
+    display: none;
     position: absolute;
     inset: var(--header-height) 0 auto;
-    padding: 0.75rem var(--gutter) 1rem;
+    padding: 0.75rem var(--gutter) 1.25rem;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
-    display: none;
+    box-shadow: 0 16px 32px var(--color-shadow);
   }
 
   .header__nav.is-open {
@@ -93,20 +93,35 @@
   }
 
   .header__link {
-    border-radius: var(--radius);
+    padding: 0.75rem;
+    font-size: var(--step-1);
   }
 }
 
 /* Sur petit écran, le bouton CV n'affiche plus que son icône. */
 @media (max-width: 480px) {
-  .header__cv {
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    justify-content: center;
+  .header__inner {
+    gap: 0.5rem;
   }
 
+  .header__logo {
+    font-size: var(--step-0);
+    white-space: normal;
+    line-height: 1.1;
+  }
+
+  .header__cv {
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+  }
+
+  /* Masqué visuellement mais toujours lu : le bouton garde son nom accessible. */
   .header__cv-label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

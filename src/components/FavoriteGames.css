@@ -109,12 +109,21 @@
 
 /* ----- Groupes (sagas) ----- */
 
+/* Couleurs des sagas, ajustées par thème pour garder un contraste suffisant (4,5:1). */
 .game-card--spider-man {
-  --card-border: #e23636;
+  --card-border: #c41e1e;
 }
 
 .game-card--batman {
-  --card-border: #2fbf4f;
+  --card-border: #17763a;
+}
+
+:root[data-theme='dark'] .game-card--spider-man {
+  --card-border: #ff7070;
+}
+
+:root[data-theme='dark'] .game-card--batman {
+  --card-border: #4ade80;
 }
 
 /* Titre posé sur la bordure supérieure : les jaquettes restent alignées avec les autres cartes. */

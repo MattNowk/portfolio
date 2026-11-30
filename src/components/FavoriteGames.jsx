@@ -32,8 +32,9 @@ function GameCard({ entry, rank }) {
 
   return (
     <li className={`game-card ${modifiers}`}>
-      <span className="game-card__rank" aria-label={`Numéro ${rank}`}>
-        #{rank}
+      <span className="game-card__rank">
+        <span aria-hidden="true">#{rank}</span>
+        <span className="sr-only">Numéro {rank} :</span>
       </span>
 
       {isGroup ? (

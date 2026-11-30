@@ -1,123 +1,120 @@
-/* ----- Présentation : photo + texte ----- */
-
-.about__intro {
+/* Photo à gauche, texte à droite, tout aligné sur le même bord */
+.about {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 3.5rem);
-  margin-top: 2rem;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
 }
 
-.about__photo {
-  --portrait-size: clamp(10rem, 22vw, 15rem);
+.about__text {
+  display: grid;
+  gap: 1.75rem;
+  max-width: var(--text-width);
 }
 
 .about__bio {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+/* Lignes réglées, comme la section Compétences */
+.about__rows {
+  border-top: 1.5px solid var(--color-text);
+}
+
+.about__row {
   display: grid;
-  gap: 1rem;
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--color-text-muted);
+  grid-template-columns: 12rem 1fr;
+  gap: 0.4rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* ----- Cartes ----- */
-
-.about__cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
+.about__row dt {
+  font-weight: 650;
 }
 
-.about__card--wide {
-  grid-column: 1 / -1;
-}
-
-/* Hard skills : une catégorie par colonne */
-.about__skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1.25rem;
-  margin: 0;
-}
-
-.about__skills dt {
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-accent);
-}
-
-.about__skills dd {
-  margin: 0;
-}
-
-.about__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.about__tag {
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: 0.9rem;
-}
-
-.about__languages {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.about__languages li {
-  display: grid;
-}
-
-.about__languages span {
-  font-size: 0.9rem;
+.about__row dd {
   color: var(--color-text-muted);
 }
 
 .about__interests {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
 }
 
 .about__interests li {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  color: var(--color-text);
 }
 
 .about__interests svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1rem;
+  height: 1rem;
   flex-shrink: 0;
   color: var(--color-accent);
 }
 
-/* ----- Responsive ----- */
-
-@media (max-width: 960px) {
-  .about__cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about__cards > :last-child {
-    grid-column: 1 / -1;
-  }
+/* ----- Classements repliés ----- */
+.about__favorites {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  border-block: 1.5px solid var(--color-text);
 }
 
-@media (max-width: 640px) {
-  .about__intro {
+.about__favorites-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.25rem;
+  color: var(--color-accent);
+  font-size: var(--step-1);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.about__favorites-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.about__favorites-toggle:hover {
+  color: var(--color-accent-hover);
+}
+
+.about__favorites-toggle svg {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1em;
+  transition: rotate var(--transition);
+}
+
+.about__favorites[open] .about__favorites-toggle svg {
+  rotate: 180deg;
+}
+
+.about__favorites-content {
+  padding-bottom: 3rem;
+}
+
+.about__favorites-content > :first-child {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .about {
     grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
   }
 
-  .about__cards {
+  .about .food-story {
+    max-width: 14rem;
+  }
+
+  .about__row {
     grid-template-columns: 1fr;
   }
 }

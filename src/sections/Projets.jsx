@@ -1,62 +1,89 @@
-import { CalendarDays, User, Users } from 'lucide-react'
+import { CalendarDays, ExternalLink, User, Users } from 'lucide-react'
 import CaseStudy from '../components/CaseStudy.jsx'
 import Section from '../components/Section.jsx'
-import { CRAZY, GAMELAB, GAMETEST } from '../data/caseStudies.js'
-import { PROJECTS } from '../data/projects.js'
+import { CRAZY, FURIOUS_DUCKS, GAMELAB, GAMETEST } from '../data/caseStudies.js'
+import { EXPERIMENTS, PROJECTS } from '../data/projects.js'
 import './Projets.css'
 
-function ProjectCard({ name, period, type, Icon, workMode, description, tags }) {
+// Ordre des études de cas : du plus récent (projet d'examen en cours) au plus ancien.
+const CASE_STUDIES = [FURIOUS_DUCKS, GAMELAB, CRAZY, GAMETEST]
+
+function ProjectRow({ id, name, period, type, Icon, workMode, description, tags, link }) {
   const WorkModeIcon = workMode === 'En équipe' ? Users : User
 
   return (
-    <article className="project">
-      <header className="project__header">
+    <li id={id} className="project" data-reveal>
+      <div className="project__heading">
         <span className="project__icon">
           <Icon aria-hidden="true" />
         </span>
         <div>
-          <h3 className="project__name">{name}</h3>
+          <h4 className="project__name">{name}</h4>
           <p className="project__type">{type}</p>
         </div>
-      </header>
+      </div>
 
-      <ul className="project__meta">
-        <li>
-          <CalendarDays aria-hidden="true" />
-          {period}
-        </li>
+      <div className="project__content">
+        <p>{description}</p>
+        <ul className="tag-list" aria-label={`Technologies et méthodes du projet ${name}`}>
+          {tags.map((tag) => (
+            <li key={tag} className="tag">
+              {tag}
+            </li>
+          ))}
+        </ul>
+        {link && (
+          <a className="project__link" href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label}
+            <ExternalLink aria-hidden="true" />
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
+        )}
+      </div>
+
+      <ul className="project__meta" aria-label="Contexte">
+        {period && (
+          <li>
+            <CalendarDays aria-hidden="true" />
+            {period}
+          </li>
+        )}
         <li>
           <WorkModeIcon aria-hidden="true" />
           {workMode}
         </li>
       </ul>
-
-      <p className="project__description">{description}</p>
-
-      <ul className="project__tags" aria-label="Technologies et méthodes">
-        {tags.map((tag) => (
-          <li key={tag}>{tag}</li>
-        ))}
-      </ul>
-    </article>
+    </li>
   )
 }
 
 function Projets() {
   return (
-    <Section id="projets" title="Mes projets">
-      <p className="projets__intro">
-        Des projets réalisés en entreprise, de la conception à la mise en production.
-      </p>
-      <div className="projets__grid">
+    <Section
+      id="projets"
+      title="Projets"
+      intro="Des projets livrés en entreprise, des expérimentations autour de l’IA et du DevOps, puis quatre études de cas détaillées."
+    >
+      <h3 className="subsection-title">En entreprise</h3>
+      <ul className="projects">
         {PROJECTS.map((project) => (
-          <ProjectCard key={`${project.name}-${project.period}`} {...project} />
+          <ProjectRow key={`${project.name}-${project.period}`} {...project} />
+        ))}
+      </ul>
+
+      <h3 className="subsection-title projets__group-title">Expérimentations</h3>
+      <ul className="projects">
+        {EXPERIMENTS.map((project) => (
+          <ProjectRow key={project.id} {...project} />
+        ))}
+      </ul>
+
+      <h3 className="subsection-title projets__group-title">Études de cas</h3>
+      <div className="projets__cases">
+        {CASE_STUDIES.map((project) => (
+          <CaseStudy key={project.id} project={project} />
         ))}
       </div>
-
-      {[CRAZY, GAMETEST, GAMELAB].map((project) => (
-        <CaseStudy key={project.id} project={project} />
-      ))}
     </Section>
   )
 }

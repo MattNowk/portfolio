@@ -1,19 +1,19 @@
 .food-story {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 3rem);
-  margin-top: 4rem;
+  gap: 0.6rem;
+  margin: 0;
 }
 
-/* La forme ronde vient de .portrait (Portrait.css) */
+/* Cadre à l'encre, comme la photo du cartouche de l'accueil */
 .food-story__media {
-  --portrait-size: clamp(10rem, 20vw, 13rem);
-
   position: relative;
-  overflow: hidden;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
   padding: 0;
-  background: var(--color-surface);
+  overflow: hidden;
+  border: 1.5px solid var(--color-text);
+  background: #fff;
   cursor: pointer;
 }
 
@@ -35,26 +35,32 @@
   opacity: 1;
 }
 
-.food-story__text {
+/* Petit repère « lecture » dans le coin, masqué pendant la vidéo */
+.food-story__badge {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
   display: grid;
-  gap: 0.75rem;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transition: opacity var(--transition);
+}
+
+.food-story__badge svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 2px;
+}
+
+.food-story__media.is-playing .food-story__badge {
+  opacity: 0;
+}
+
+.food-story__caption {
   color: var(--color-text-muted);
-}
-
-.food-story__title {
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  color: var(--color-text);
-}
-
-.food-story__hint {
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
-@media (max-width: 640px) {
-  .food-story {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
+  font-size: var(--step--1);
 }

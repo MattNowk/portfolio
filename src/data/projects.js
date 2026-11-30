@@ -1,4 +1,4 @@
-import { Building2, GraduationCap, ShoppingCart, Ticket } from 'lucide-react'
+import { Bot, Building2, GraduationCap, ShoppingCart, Ticket, Workflow } from 'lucide-react'
 
 // Projets professionnels affichés dans la section « Mes projets ».
 
@@ -42,5 +42,32 @@ export const PROJECTS = [
     description:
       'Traitement de tickets, amélioration du cahier des charges et des maquettes, au sein d’une équipe en méthode agile (daily meetings et sprints).',
     tags: ['Ticketing', 'Cahier des charges', 'Maquettage', 'Méthode agile', 'Travail en équipe'],
+  },
+]
+
+// Expérimentations : projets personnels qui montrent l'IA et le DevOps en pratique.
+// `id` sert d'ancre (liens de la section « Ce qui me distingue »).
+export const EXPERIMENTS = [
+  {
+    id: 'ce-portfolio',
+    name: 'Ce portfolio',
+    period: '2026',
+    type: 'Site vitrine en React, livré en continu',
+    Icon: Workflow,
+    workMode: 'Projet personnel',
+    description:
+      'À chaque mise en ligne, GitHub Actions vérifie le code, construit le site puis lance un audit d’accessibilité automatique (axe-core, thèmes clair et sombre) : la moindre erreur bloque le déploiement. Objectif : WCAG 2.2 niveau AA.',
+    tags: ['React', 'Vite', 'GitHub Actions', 'CI/CD', 'axe-core', 'WCAG 2.2 AA'],
+    link: { label: 'Voir le code sur GitHub', url: 'https://github.com/MattNowk/portfolio' },
+  },
+  {
+    id: 'chatbot-ia',
+    name: 'Chatbot IA',
+    type: 'Assistant conversationnel sur un cas fictif',
+    Icon: Bot,
+    workMode: 'Projet d’entraînement',
+    description:
+      'Un chatbot qui s’appuie sur un modèle de langage exécuté en local, sans service cloud : les conversations ne quittent jamais la machine. Une approche adaptée aux entreprises qui ne peuvent pas confier leurs données à un service externe.',
+    tags: ['IA générative', 'Modèle de langage en local', 'Chatbot', 'Confidentialité des données'],
   },
 ]

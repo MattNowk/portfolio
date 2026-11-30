@@ -10,20 +10,22 @@ import {
 
 // Contenu de la section « À propos de moi ».
 
+// Présentation personnelle (section « En dehors du code »). Le résumé professionnel est dans profile.js.
 export const BIO = [
-  'Je m’appelle Matthieu Nowak, j’ai 24 ans. Diplômé d’un Bac +4 Concepteur Développeur d’Applications, je passe le 23 novembre 2026 l’examen du Mastère Architecte Web (Bac +5). Je cumule trois années d’expérience en alternance, durant lesquelles j’ai conçu, développé et maintenu des sites et applications web.',
-  'Autonome, curieux et à l’aise en équipe, je cherche avant tout un environnement qui favorise la bienveillance, la cohésion d’équipe et la montée en compétences.',
+  'Je m’appelle Matthieu, j’ai 24 ans. Autonome, curieux et à l’aise en équipe, je cherche avant tout un environnement qui favorise la bienveillance, la cohésion d’équipe et la montée en compétences.',
 ]
 
 export const HARD_SKILLS = [
-  { category: 'Langages', items: ['HTML', 'CSS', 'JavaScript', 'PHP'] },
-  { category: 'Frameworks et CMS', items: ['React', 'Symfony', 'WordPress'] },
-  { category: 'Bases de données', items: ['MySQL', 'MariaDB', 'pgAdmin'] },
+  { category: 'Langages', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Java'] },
+  { category: 'Frameworks et CMS', items: ['React', 'Symfony', 'Spring', 'WordPress'] },
+  { category: 'Bases de données', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'MongoDB', 'NoSQL'] },
   { category: 'Mobile', items: ['Dart', 'Flutter', 'React Native'] },
-  { category: 'DevOps et outils', items: ['Git', 'CI/CD', 'Docker', 'Vite', 'Figma'] },
-  { category: 'Intelligence artificielle', items: ['Maîtrise des outils d’IA'] },
+  { category: 'DevOps', items: ['Docker', 'CI/CD', 'GitHub Actions', 'Jenkins', 'Linux', 'Git'] },
+  { category: 'Qualité et accessibilité', items: ['RGAA / WCAG', 'Audit axe-core', 'Tests unitaires et fonctionnels', 'PHPUnit', 'RGPD'] },
+  { category: 'Outils', items: ['Jira', 'Notion', 'Trello', 'Google Cloud'] },
+  { category: 'Intelligence artificielle', items: ['Outils d’IA générative', 'Usage responsable', 'Chatbot (projet d’entraînement)'] },
   { category: 'Connaissances métier', items: ['Processus de recrutement'] },
-  { category: 'Autres', items: ['API REST', 'WinDev', 'WebDev'] },
+  { category: 'Autres', items: ['API REST', 'Vite', 'Figma', 'StarUML', 'WLangage'] },
 ]
 
 export const SOFT_SKILLS = [

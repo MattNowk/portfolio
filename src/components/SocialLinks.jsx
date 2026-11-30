@@ -4,14 +4,14 @@ import './SocialLinks.css'
 
 const SOCIAL_LINKS = [
   { label: 'LinkedIn', url: PROFILE.links.linkedin, Icon: FaLinkedin },
-  { label: 'GitLab', url: PROFILE.links.gitlab, Icon: FaGitlab },
   { label: 'GitHub', url: PROFILE.links.github, Icon: FaGithub },
+  { label: 'GitLab', url: PROFILE.links.gitlab, Icon: FaGitlab },
 ]
 
-// Boutons vers les profils externes.
-function SocialLinks() {
+// Liens vers les profils externes. `variant="compact"` : version texte pour le pied de page.
+function SocialLinks({ variant = 'default' }) {
   return (
-    <ul className="social-links">
+    <ul className={`social-links social-links--${variant}`} aria-label="Mes profils en ligne">
       {SOCIAL_LINKS.map(({ label, url, Icon }) => (
         <li key={label}>
           <a className="social-links__link" href={url} target="_blank" rel="noopener noreferrer">
